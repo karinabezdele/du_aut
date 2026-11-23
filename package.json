@@ -6,6 +6,8 @@
     "test": "wdio run ./wdio.conf.ts",
     "test:login": "wdio run ./wdio.conf.ts --spec ./test/specs/01-login.spec.ts",
     "test:api": "wdio run ./wdio.api.conf.ts",
+    "test:wrong-password": "wdio run ./wdio.conf.ts --spec ./test/specs/02-wrong-password.spec.ts",
+    "test:cart": "wdio run ./wdio.conf.ts --spec ./test/specs/03-cart.spec.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

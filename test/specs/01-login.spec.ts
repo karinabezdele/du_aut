@@ -5,7 +5,11 @@ describe('Login', () => {
     it('lietotājs var ielogoties', async () => {
         await browser.url('https://www.saucedemo.com')
 
-        await $('#user-name').setValue('standard_user')
+        //await $('#user-name').setValue('standard_user')
+        const username = await $('#user-name')
+        await username.waitForDisplayed({timeout : 5000})
+        await username.setValue('standard_user')
+
         await $('#password').setValue('secret_sauce')
         await $('#login-button').click()
 

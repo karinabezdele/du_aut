@@ -14,8 +14,15 @@
 describe('Login ar nepareizu paroli', () => {
     it('parāda kļūdas paziņojumu', async () => {
         // Tavs kods šeit
+        await browser.url('https://www.saucedemo.com');
+        await $('#user-name').setValue('standard_user');
+        await $('#password').setValue('nepareiza_parole');
+        await $('#login-button').click();
 
-        // Izdzēs šo rindu, kad tests ir uzrakstīts:
-        throw new Error('Uzdevums vēl nav izpildīts')
+        const errorMessage = await $('[data-test="error"]');
+        await errorMessage.waitForDisplayed({ timeout: 5000,  timeoutMsg: 'Kļūdas paziņojums netika atrasts' });
+        await expect(errorMessage).toHaveText('Username and password do not match any user in this service', { containing: true, message: 'Kļūdas paziņojums nesatur gaidīto tekstu' });
+
+        
     })
 })
