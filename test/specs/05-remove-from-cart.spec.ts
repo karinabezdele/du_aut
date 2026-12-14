@@ -17,9 +17,17 @@ import { env } from '../support/env'
 
 describe('Iepirkumu grozs', () => {
     it('pēc izņemšanas grozs ir tukšs', async () => {
-        // Tavs kods šeit
+        await LoginPage.open()
+        await LoginPage.login(env('SAUCE_USER'), env('SAUCE_PASSWORD'))
 
-        // Izdzēs šo rindu, kad tests ir uzrakstīts:
-        throw new Error('Uzdevums vēl nav izpildīts')
+        await InventoryPage.addToCart('sauce-labs-backpack')
+        
+        const ShoppingCartBadge = await $('[data-test="shopping-cart-badge"]');
+        await expect(ShoppingCartBadge).toHaveText('1');
+
+        await InventoryPage.removeFromCart('sauce-labs-backpack')
+
+        await expect($('[data-test="shopping-cart-badge"]')).not.toBeExisting()
+
     })
 })
